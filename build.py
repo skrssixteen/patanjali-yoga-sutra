@@ -87,7 +87,10 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#2b1a12;fon
 .toc{padding:42mm 30mm}.toc h3{text-align:center;font-size:27pt;color:#6b161b}
 .toc .r{display:flex;justify-content:space-between;align-items:center;border-bottom:.25mm solid #cfae6c;padding:8mm 0}
 .toc .r b{font-size:20pt;font-weight:600}.toc .r i{display:block;font-size:12.5pt;color:#75543a}.toc .r span{font-size:14pt;color:#8a5a17}
-.open .mandala{width:80mm;margin-bottom:12mm}.open h1{font-size:44pt;line-height:1.4}.open .n{font-size:17pt;color:#f3e3b8}.open .la{font-size:17pt;line-height:1.7}
+.pre .hd{margin:9mm 0 5mm}.pre .hd h3{font-size:27pt;color:#6b161b;font-weight:600}.pre .bd{padding:0 10mm;flex:1;min-height:0}
+.pre .bd p{font-size:13pt;line-height:1.78;margin-bottom:4mm}.pre .bd.la p{font-size:13pt;line-height:1.5;margin-bottom:3.5mm}
+.pre .sg{text-align:right;margin-top:7mm;font-size:12.5pt;line-height:1.6}.pre .sg b{display:block;font-size:16pt;color:#6b161b}
+.toc .r{padding:7mm 0}.open .mandala{width:80mm;margin-bottom:12mm}.open h1{font-size:44pt;line-height:1.4}.open .n{font-size:17pt;color:#f3e3b8}.open .la{font-size:17pt;line-height:1.7}
 .su{padding:13mm 15mm 14mm;display:flex;flex-direction:column}
 .su:before{content:'';position:absolute;inset:7mm;border:.3mm solid #cfae6c}
 .hd{text-align:center;position:relative}.hd .k{font-size:12pt;color:#8a5a17}
@@ -112,13 +115,19 @@ def main():
     P.append(f'<section class="pg dark cover"><div class="frame"></div><div class="ctr">{mandala("#e2ba5f","#5a1216")}<h1 class="sk">पातञ्जल<br>योगसूत्र</h1><div class="la">The Yoga Sūtras of Patañjali</div><div class="sub">भारत की भाषाओं में<br>हिन्दी और अंग्रेज़ी व्याख्या एवं कथाओं सहित</div><div class="au"><b class="sk">{AUTHOR[0]}</b><span class="la">{AUTHOR[2]}<br><i>{AUTHOR[3]}</i></span></div></div></section>')
     P.append(f'<section class="pg title"><div class="ctr"><h1 class="sk">पातञ्जलयोगसूत्राणि</h1><h2 class="la">The Yoga Sūtras of Patañjali</h2>{orn()}<p>मूल संस्कृत सूत्र, रोमन लिप्यंतरण और<br>मगही एवं भोजपुरी सहित २४ भाषाओं में अनुवाद,<br>हिन्दी और अंग्रेज़ी में व्याख्या एवं कथाएँ</p><p class="la">The Sanskrit text with translations in 24 languages,<br>including Magahi and Bhojpuri,<br>with commentary and stories in Hindi and English</p>{orn()}<p>लेखक</p><h4 class="sk">{AUTHOR[0]}</h4><p>{AUTHOR[1]}</p><p class="la"><b>{AUTHOR[2]}</b><br>{AUTHOR[3]}</p></div></section>')
     P.append(f'<section class="pg inv"><div class="ctr"><h3 class="sk">॥ पतञ्जलि-वन्दना ॥</h3>{orn()}<div class="v sk">योगेन चित्तस्य पदेन वाचां<br>मलं शरीरस्य च वैद्यकेन ।<br>योऽपाकरोत्तं प्रवरं मुनीनां<br>पतञ्जलिं प्राञ्जलिरानतोऽस्मि ॥</div>{orn()}<p class="t">जिन्होंने योग से चित्त का, व्याकरण से वाणी का और आयुर्वेद से शरीर का मल दूर किया, उन मुनिश्रेष्ठ पतञ्जलि को मैं हाथ जोड़कर प्रणाम करता हूँ।</p><p class="t la">With folded hands I bow to Patañjali, best of sages, who removed the impurity of the mind through yoga, of speech through grammar, and of the body through medicine.</p></div></section>')
-    rows = "".join(f'<div class="r"><div><b class="sk">{v[0]}</b><i class="la">{v[1]} · {v[2]}</i></div><span>{dn(v[4])} सूत्र · पृष्ठ @{k}@</span></div>' for k, v in PADA.items())
+    pre = [l.rstrip("\n").split("|",1) for l in open(R/"preface.txt", encoding="utf8") if "|" in l]
+    for l, head, f, i in (("hi","प्राक्कथन","sk",0), ("en","Preface","la",2)):
+        body = "".join(f"<p>{e(t)}</p>" for k, t in pre if k == l)
+        P.append(f'<section class="pg su pre"><div class="hd"><h3 class="{f}">{head}</h3>{orn()}</div><div class="bd {"la" if f=="la" else ""}">{body}<div class="sg {f}"><b>{AUTHOR[i]}</b>{AUTHOR[i+1]}</div></div><div class="ft"><span>{dn(len(P)+1)}</span></div></section>')
+    rows = f'<div class="r"><div><b class="sk">प्राक्कथन</b><i class="la">Preface</i></div><span>पृष्ठ {dn(len(P)-1)}</span></div>'
+    rows += "".join(f'<div class="r"><div><b class="sk">{v[0]}</b><i class="la">{v[1]} · {v[2]}</i></div><span>{dn(v[4])} सूत्र · पृष्ठ @{k}@</span></div>' for k, v in PADA.items())
     P.append(f'<section class="pg toc"><h3 class="sk">विषय-सूची</h3>{orn()}{rows}</section>')
+    toc = len(P) - 1
     last = 0
     for s in S:
         v = PADA[s["p"]]
         if s["p"] != last:
-            last = s["p"]; P[3] = P[3].replace(f"@{last}@", dn(len(P)+1))
+            last = s["p"]; P[toc] = P[toc].replace(f"@{last}@", dn(len(P)+1))
             P.append(f'<section class="pg dark open"><div class="frame"></div><div class="ctr">{mandala("#e2ba5f","#5a1216")}<div class="n sk">{v[5]} पादः</div><h1 class="sk">{v[0]}</h1><div class="la">{v[1]}<br><i>{v[2]}</i></div></div></section>')
         def cell(l):
             nm = f'<span>{l[1]}</span>' + (f'<i>{l[2]}</i>' if l[2] else "")
@@ -132,7 +141,7 @@ def main():
         else: print("no commentary yet:", s["p"], s["n"])
     # long sutras: shrink the text of that page just enough to fit; flag it if it still does not
     js = ("document.fonts.ready.then(()=>{const over=c=>c.scrollHeight-c.clientHeight;"
-          "document.querySelectorAll('.hd .s').forEach(h=>{h.style.textWrap='balance';let z=parseFloat(getComputedStyle(h).fontSize),n=0;"
+          "document.querySelectorAll('.pre .bd').forEach(b=>{if(b.scrollHeight>b.clientHeight+1)b.dataset.overflow=1});document.querySelectorAll('.hd .s').forEach(h=>{h.style.textWrap='balance';let z=parseFloat(getComputedStyle(h).fontSize),n=0;"
           "while(h.scrollWidth>h.clientWidth+1&&n++<60){z*=.98;h.style.fontSize=z+'px'}if(n)h.dataset.shrunk=n});"
           "document.querySelectorAll('.cols').forEach(g=>{const cs=[...g.querySelectorAll('.col')];let k=1;"
           "while(cs.some(c=>over(c)>1)&&k>.7){k-=.01;cs.forEach(c=>[...c.children].forEach(x=>x.style.zoom=k))}"

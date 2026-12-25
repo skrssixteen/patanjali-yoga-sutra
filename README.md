@@ -3,7 +3,7 @@
 **शुभम कुमार सिंह · Shubham Kumar Singh**
 Assistant Professor, S-VYASA
 
-📖 **[Read the book (PDF, 398 pages)](Patanjali-Yoga-Sutra.pdf)**
+📖 **[Read the book (PDF, 400 pages)](Patanjali-Yoga-Sutra.pdf)**
 
 All 195 sutras, two pages for each:
 
@@ -27,6 +27,7 @@ The translations have not yet been reviewed by native speakers. Santali, Bodo, M
 
 - `data/` – sutras and translations, one file per chapter
 - `notes/` – commentary and stories
+- `preface.txt` – the preface in Hindi and English
 - `ref/` – Sanskrit text from [Sanskrit Wikisource](https://sa.wikisource.org/) (CC BY-SA), used only for checking
 - `build.py` – makes `book.html`, which Google Chrome prints to PDF (uses macOS fonts)
 - `check_sanskrit.py`, `check_text.py` – checks on the text
